@@ -70,6 +70,7 @@ view: suivi_achats_cmd {
   measure: sum_montantHT{
     type :  sum
     sql: ROUND(${cde_total_ht_aprremises},2);;
+    value_format: "0.##"
   }
   measure: sum_qte {
     type :  sum
