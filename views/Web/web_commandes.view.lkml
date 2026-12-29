@@ -1,24 +1,12 @@
 view: web_commandes {
-  derived_table: {
-    sql:
-SELECT
-  c.CustomerId,
-  c.CdCommande,
-  c.CanalCommande,
-  c.Tarif_HT_Livraison,
-  c.Statut,
-  c.CdMagasin,
-  c.Numero_Commande_Client,
-  c.DateCommande,
-  pc.ProductId,
-  pc.Quantite,
-  pc.Tarif_Produit_HT,
-  pc.Tarif_Produit_TTC,
-  pc.Taux_Marge_Magasin,
-  c.CodeTerritoire
-FROM Matillion_Perm_Table.Web_Inter_Commande c
-INNER JOIN Matillion_Perm_Table.Web_Inter_Produit_Commande pc ON c.CdCommande = pc.CdCommande  ;;
+    sql_table_name: `bv-prod.Matillion_Perm_Table.WEB_COMMANDE_LIGNE` ;;
+
+  dimension: pk {
+    primary_key: yes
+    hidden: yes
+    sql: ${TABLE}.IdLigne ;;
   }
+
   label: "Commande"
 
   dimension: cd_commande {

@@ -3,6 +3,7 @@ connection: "bigquery_prod"
 # include all the views
 include: "/views/**/*.view"
 # include: "dashboards/*.dashboard.lookml"
+include: "/dashboards/*.dashboard.lookml"
 fiscal_month_offset: 3
 
 datagroup: bv_vente_datagroup {
@@ -300,6 +301,77 @@ explore:  stock_histo{
     relationship: many_to_one
     sql_on: ${marques.cd_fabricant}=${article_dwh.c_fabricant} ;;
   }
+}
+
+  ############
+ explore: ventes_test {
+  label: "Ventes N / N-1 / N-2 / N-3"
+  always_filter: { filters: [ventes_test.vente_date: "30 days"] }
+
+  join: magasins {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${ventes_test.cd_magasin} = ${magasins.cd_magasin} ;;
+  }
+
+  join: magasins_histo {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${ventes_test.cd_magasin} = ${magasins_histo.cd_magasin}
+      AND magasins_histo.ScdDateDebut <= ${ventes_test.vente_raw}
+      AND ${ventes_test.vente_raw} < magasins_histo.ScdDateFin ;;
+  }
+
+  join: article_dwh {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${ventes_test.cd_article} = ${article_dwh.c_article} ;;
+  }
+
+  join: article_arbo {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${ventes_test.cd_article} = ${article_arbo.cd_article} ;;
+  }
+
+  join: art_arbo_dwh {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${ventes_test.cd_article} = ${art_arbo_dwh.c_article}
+      AND ${art_arbo_dwh.c_arbre} = 1 ;;
+  }
+
+  join: cor_article {
+    type: left_outer
+    relationship: many_to_one
+    required_joins: [magasins]
+    sql_on: ${ventes_test.cd_article} = ${cor_article.c_article}
+      AND ${cor_article.c_territoire} = magasins.PAYS
+      AND ${cor_article.c_locale} = 'fr'
+      AND ${cor_article.d_fin_raw} >= '9999-01-01' ;;
+  }
+
+  join: four_dwh {
+    view_label: "Fournisseurs"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${four_dwh.c_fournisseur} = ${article_dwh.c_fournisseur} ;;
+  }
+
+  join: marques {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${marques.cd_fabricant} = ${article_dwh.c_fabricant} ;;
+  }
+
+  join: stock_utd {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${stock_utd.CodeActeur} = ${ventes_test.cd_magasin}
+      AND ${stock_utd.CodeArticle} = ${ventes_test.cd_article}
+      AND ${ventes_test.typ_vente} = 0 ;;
+  }
+}
   #join: tf_vente {
   #  type: left_outer
   #  relationship: one_to_many
@@ -307,4 +379,3 @@ explore:  stock_histo{
   #  AND ${tf_vente.dte_vte_date} = ${stock_histo.date_stock_date}
   #  AND ${tf_vente.cd_magasin} = ${stock_histo.cd_acteur};;
   #}
-}
