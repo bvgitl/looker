@@ -306,7 +306,13 @@ explore:  stock_histo{
   ############
  explore: ventes_test {
   label: "Ventes N / N-1 / N-2 / N-3"
-  always_filter: { filters: [ventes_test.vente_date: "30 days"] }
+    conditionally_filter: {
+      filters: [ventes_test.vente_date: "30 days"]
+      unless: [ventes_test.periode_n, ventes_test.periode_n1]
+    }
+    sql_always_where:
+    ({% condition ventes_test.periode_n %} CAST(${ventes_test.vente_raw} AS TIMESTAMP) {% endcondition %}
+     OR {% condition ventes_test.periode_n1 %} CAST(${ventes_test.vente_raw} AS TIMESTAMP) {% endcondition %}) ;;
 
   join: magasins {
     type: left_outer

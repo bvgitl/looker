@@ -13,7 +13,7 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: single_value
-    fields: [ventes_test.ca_ht, ventes_test.evol_ca_ht_n1]
+    fields: [ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode]
     filters:
       ventes_test.typ_vente: "0"
     limit: 500
@@ -47,7 +47,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 0
     col: 4
@@ -59,17 +60,7 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: single_value
-    fields: [ventes_test.marge_brute, ventes_test.marge_brute_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1]
+    fields: [ventes_test.marge_periode_n, ventes_test.prog_marge_periode]
     filters:
       ventes_test.typ_vente: "0"
     limit: 500
@@ -94,7 +85,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 0
     col: 7
@@ -106,36 +98,12 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_grid
-    fields: [ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, ventes_test.marge_brute, ventes_test.qtite, ventes_test.cd_magasin, magasins.nom_tbe, ventes_test.marge_brute_n1, ventes_test.qtite_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.qtite}/${ventes_test.qtite_n1}-1"
-      label: Prog QTE
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_qte
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1, ventes_test.qtite_n1]
+    fields: [ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, ventes_test.cd_magasin, magasins.nom_tbe]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc]
+    sorts: [ventes_test.ca_ht_periode_n desc]
     limit: 500
     column_limit: 50
     total: true
@@ -156,52 +124,51 @@
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
     column_order: ["$$$_row_numbers_$$$", ventes_test.cd_magasin, magasins.nom_tbe,
-      ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, taux_marge,
-      ventes_test.marge_brute, prog_marge, ventes_test.qtite,
-      prog_qte]
+      ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     minimum_column_width: 25
     series_labels:
-      taux_marge: Taux de Marge
+      ventes_test.taux_marge_periode_n: Taux de Marge
       article_arbo.n2_famille: Famille
       ventes_test.cd_magasin: Code BV
       magasins.nom_tbe: Nom
-      ventes_test.evol_ca_ht_n1: Prog CA
-      prog_marge: Prog Marge
-      prog_qte: Prog QTE
-      ventes_test.marge_brute: Marge valeur
-      ventes_test.qtite: Qte
+      ventes_test.prog_ca_ht_periode: Prog CA
+      ventes_test.prog_marge_periode: Prog Marge
+      ventes_test.prog_qtite_periode: Prog QTE
+      ventes_test.marge_periode_n: Marge valeur
     series_column_widths:
       magasins.nom_tbe: 220
-      ventes_test.ca_ht: 130
-      ventes_test.qtite: 70
-      prog_marge: 60
-      prog_qte: 50
-      ventes_test.evol_ca_ht_n1: 55
-      taux_marge: 60
-      ventes_test.marge_brute: 85
+      ventes_test.ca_ht_periode_n: 130
+      ventes_test.qtite_periode_n: 70
+      ventes_test.prog_marge_periode: 60
+      ventes_test.prog_qtite_periode: 50
+      ventes_test.prog_ca_ht_periode: 55
+      ventes_test.taux_marge_periode_n: 60
+      ventes_test.marge_periode_n: 85
       ventes_test.cd_magasin: 60
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: true
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         align: center
-      ventes_test.evol_ca_ht_n1:
+      ventes_test.prog_ca_ht_periode:
         align: center
-      taux_marge:
+      ventes_test.taux_marge_periode_n:
         align: center
-      prog_marge:
+      ventes_test.prog_marge_periode:
         align: center
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         align: center
-      ventes_test.qtite:
+      ventes_test.qtite_periode_n:
         align: center
-      prog_qte:
+      ventes_test.prog_qtite_periode:
         align: center
       ventes_test.cd_magasin:
         align: center
@@ -219,16 +186,16 @@
           palette_id: 1e4d66b9-f066-4c33-b0b7-cc10b4810688, options: {constraints: {
               min: {type: minimum}, mid: {type: number, value: 0}, max: {type: maximum}},
             mirror: true, reverse: false, stepped: false}}, bold: false, italic: false,
-        strikethrough: false, fields: [prog_marge, prog_qte,
-          ventes_test.evol_ca_ht_n1]}]
+        strikethrough: false, fields: [ventes_test.prog_marge_periode, ventes_test.prog_qtite_periode,
+          ventes_test.prog_ca_ht_periode]}]
     series_value_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
         label: Euros (0)
         label_prefix: Euros
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
@@ -259,10 +226,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -281,10 +248,11 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
       N1 Division: article_arbo.n1_division
       N2 Famille: article_arbo.n2_famille
       N3 Ss Famille: article_arbo.n3_sous_famille
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 13
     col: 0
@@ -296,17 +264,7 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: single_value
-    fields: [ventes_test.marge_brute, ventes_test.ca_ht]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute, ventes_test.ca_ht]
+    fields: [ventes_test.taux_marge_periode_n]
     filters:
       ventes_test.typ_vente: "0"
     limit: 500
@@ -331,7 +289,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 3
     col: 4
@@ -380,7 +339,7 @@
       Type: pdt_vente.typ
       Cd Magasin: pdt_vente.cd_magasin
       Période n: pdt_vente.date_filter
-      Période n-1 (CA Web): pdt_vente.date_filter_1
+      Période n-1: pdt_vente.date_filter_1
     row: 3
     col: 7
     width: 3
@@ -402,21 +361,21 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_pie
-    fields: [ventes_test.ca_ht, article_arbo.n1_division]
+    fields: [ventes_test.ca_ht_periode_n, article_arbo.n1_division]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc 0]
+    sorts: [ventes_test.ca_ht_periode_n desc 0]
     limit: 500
     column_limit: 50
     total: true
     dynamic_fields:
     - args:
-      - ventes_test.ca_ht
+      - ventes_test.ca_ht_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.ca_ht
+      based_on: ventes_test.ca_ht_periode_n
       label: "% de Ventes CA HT"
-      source_field: ventes_test.ca_ht
+      source_field: ventes_test.ca_ht_periode_n
       table_calculation: de_ventes_ca_ht
       value_format:
       value_format_name: percent_0
@@ -424,12 +383,12 @@
       _type_hint: number
       is_disabled: true
     - args:
-      - ventes_test.marge_brute
+      - ventes_test.marge_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.marge_brute
+      based_on: ventes_test.marge_periode_n
       label: "% de Ventes Marge"
-      source_field: ventes_test.marge_brute
+      source_field: ventes_test.marge_periode_n
       table_calculation: de_ventes_marge
       value_format:
       value_format_name: percent_0
@@ -437,12 +396,12 @@
       _type_hint: number
       is_disabled: true
     - args:
-      - ventes_test.qtite
+      - ventes_test.qtite_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.qtite
+      based_on: ventes_test.qtite_periode_n
       label: "% de Ventes Qte"
-      source_field: ventes_test.qtite
+      source_field: ventes_test.qtite_periode_n
       table_calculation: de_ventes_qte
       value_format:
       value_format_name: percent_0
@@ -464,7 +423,7 @@
     series_labels:
       article_arbo.n1_division: Divison
       pdt_de_la_marge: Pdt Marge
-      taux_marge: Taux de marge
+      ventes_test.taux_marge_periode_n: Taux de marge
     arm_length: 25
     arm_weight: 50
     spinner_length: 100
@@ -489,23 +448,23 @@
     conditional_formatting_include_totals: false
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
-    column_order: [article_arbo.n1_division, ventes_test.ca_ht, ventes_test.evol_ca_ht_n1,
-      de_ventes_ca_ht, taux_marge, ventes_test.marge_brute,
-      prog_marge, de_ventes_marge, ventes_test.qtite,
-      prog_qte, de_ventes_qte]
+    column_order: [article_arbo.n1_division, ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode,
+      de_ventes_ca_ht, ventes_test.taux_marge_periode_n, ventes_test.marge_periode_n,
+      ventes_test.prog_marge_periode, de_ventes_marge, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, de_ventes_qte]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     series_column_widths:
       article_arbo.n1_division: 277
-      ventes_test.ca_ht: 127
+      ventes_test.ca_ht_periode_n: 127
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: false
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         bg_color: "#FBB555"
         align: right
     limit_displayed_rows_values:
@@ -542,10 +501,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -571,7 +530,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 0
     col: 10
@@ -583,21 +543,21 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_pie
-    fields: [ventes_test.ca_ht, magasins.tranche_age]
+    fields: [ventes_test.ca_ht_periode_n, magasins.tranche_age]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc 0]
+    sorts: [ventes_test.ca_ht_periode_n desc 0]
     limit: 500
     column_limit: 50
     total: true
     dynamic_fields:
     - args:
-      - ventes_test.ca_ht
+      - ventes_test.ca_ht_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.ca_ht
+      based_on: ventes_test.ca_ht_periode_n
       label: "% de Ventes CA HT"
-      source_field: ventes_test.ca_ht
+      source_field: ventes_test.ca_ht_periode_n
       table_calculation: de_ventes_ca_ht
       value_format:
       value_format_name: percent_0
@@ -605,12 +565,12 @@
       _type_hint: number
       is_disabled: true
     - args:
-      - ventes_test.marge_brute
+      - ventes_test.marge_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.marge_brute
+      based_on: ventes_test.marge_periode_n
       label: "% de Ventes Marge"
-      source_field: ventes_test.marge_brute
+      source_field: ventes_test.marge_periode_n
       table_calculation: de_ventes_marge
       value_format:
       value_format_name: percent_0
@@ -618,12 +578,12 @@
       _type_hint: number
       is_disabled: true
     - args:
-      - ventes_test.qtite
+      - ventes_test.qtite_periode_n
       calculation_type: percent_of_column_sum
       category: table_calculation
-      based_on: ventes_test.qtite
+      based_on: ventes_test.qtite_periode_n
       label: "% de Ventes Qte"
-      source_field: ventes_test.qtite
+      source_field: ventes_test.qtite_periode_n
       table_calculation: de_ventes_qte
       value_format:
       value_format_name: percent_0
@@ -645,7 +605,7 @@
     series_labels:
       article_arbo.n1_division: Divison
       pdt_de_la_marge: Pdt Marge
-      taux_marge: Taux de marge
+      ventes_test.taux_marge_periode_n: Taux de marge
     arm_length: 25
     arm_weight: 50
     spinner_length: 100
@@ -670,22 +630,22 @@
     conditional_formatting_include_totals: false
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
-    column_order: [article_arbo.n1_division, ventes_test.ca_ht, ventes_test.evol_ca_ht_n1,
-      de_ventes_ca_ht, taux_marge, ventes_test.marge_brute,
-      prog_marge, de_ventes_marge, ventes_test.qtite,
-      prog_qte, de_ventes_qte]
+    column_order: [article_arbo.n1_division, ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode,
+      de_ventes_ca_ht, ventes_test.taux_marge_periode_n, ventes_test.marge_periode_n,
+      ventes_test.prog_marge_periode, de_ventes_marge, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, de_ventes_qte]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     series_column_widths:
-      ventes_test.ca_ht: 127
+      ventes_test.ca_ht_periode_n: 127
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: false
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         bg_color: "#FBB555"
         align: right
     limit_displayed_rows_values:
@@ -722,10 +682,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -768,7 +728,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 0
     col: 17
@@ -816,7 +777,8 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 3
     col: 0
@@ -828,36 +790,12 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_grid
-    fields: [ventes_test.cd_article, article_dwh.l_article_long, ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, ventes_test.marge_brute, ventes_test.qtite, ventes_test.marge_brute_n1, ventes_test.qtite_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.qtite}/${ventes_test.qtite_n1}-1"
-      label: Prog QTE
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_qte
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1, ventes_test.qtite_n1]
+    fields: [ventes_test.cd_article, article_dwh.l_article_long, ventes_test.ca_ht_periode_n,
+      ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n, ventes_test.marge_periode_n,
+      ventes_test.prog_marge_periode, ventes_test.qtite_periode_n, ventes_test.prog_qtite_periode]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc]
+    sorts: [ventes_test.ca_ht_periode_n desc]
     limit: 500
     column_limit: 50
     total: true
@@ -877,52 +815,51 @@
     conditional_formatting_include_totals: true
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
-    column_order: [ventes_test.cd_article, article_dwh.l_article_long, ventes_test.ca_ht,
-      ventes_test.evol_ca_ht_n1, taux_marge, ventes_test.marge_brute,
-      prog_marge, ventes_test.qtite, prog_qte]
+    column_order: [ventes_test.cd_article, article_dwh.l_article_long, ventes_test.ca_ht_periode_n,
+      ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n, ventes_test.marge_periode_n,
+      ventes_test.prog_marge_periode, ventes_test.qtite_periode_n, ventes_test.prog_qtite_periode]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     minimum_column_width: 25
     series_labels:
-      taux_marge: Taux de Marge
+      ventes_test.taux_marge_periode_n: Taux de Marge
       article_arbo.n2_famille: Famille
       ventes_test.cd_magasin: Code BV
       magasins.nom_tbe: Nom
-      ventes_test.evol_ca_ht_n1: Prog CA
-      prog_marge: Prog Marge
-      prog_qte: Prog QTE
-      ventes_test.marge_brute: Marge valeur
-      ventes_test.qtite: Qte
+      ventes_test.prog_ca_ht_periode: Prog CA
+      ventes_test.prog_marge_periode: Prog Marge
+      ventes_test.prog_qtite_periode: Prog QTE
+      ventes_test.marge_periode_n: Marge valeur
     series_column_widths:
-      ventes_test.ca_ht: 120
-      ventes_test.qtite: 70
-      prog_marge: 60
-      prog_qte: 50
-      ventes_test.evol_ca_ht_n1: 55
-      taux_marge: 60
+      ventes_test.ca_ht_periode_n: 120
+      ventes_test.qtite_periode_n: 70
+      ventes_test.prog_marge_periode: 60
+      ventes_test.prog_qtite_periode: 50
+      ventes_test.prog_ca_ht_periode: 55
+      ventes_test.taux_marge_periode_n: 60
       article_dwh.l_article_long: 330
-      ventes_test.marge_brute: 90
+      ventes_test.marge_periode_n: 90
       ventes_test.cd_article: 90
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: true
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         align: center
-      ventes_test.evol_ca_ht_n1:
+      ventes_test.prog_ca_ht_periode:
         align: center
-      taux_marge:
+      ventes_test.taux_marge_periode_n:
         align: center
-      prog_marge:
+      ventes_test.prog_marge_periode:
         align: center
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         align: center
-      ventes_test.qtite:
+      ventes_test.qtite_periode_n:
         align: center
-      prog_qte:
+      ventes_test.prog_qtite_periode:
         align: center
       ventes_test.cd_article:
         bold: true
@@ -938,16 +875,16 @@
           palette_id: 1e4d66b9-f066-4c33-b0b7-cc10b4810688, options: {constraints: {
               min: {type: minimum}, mid: {type: number, value: 0}, max: {type: maximum}},
             mirror: true, reverse: false, stepped: false}}, bold: false, italic: false,
-        strikethrough: false, fields: [prog_marge, prog_qte,
-          ventes_test.evol_ca_ht_n1]}]
+        strikethrough: false, fields: [ventes_test.prog_marge_periode, ventes_test.prog_qtite_periode,
+          ventes_test.prog_ca_ht_periode]}]
     series_value_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
         label: Euros (0)
         label_prefix: Euros
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
@@ -978,10 +915,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -998,10 +935,11 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
       N1 Division: article_arbo.n1_division
       N2 Famille: article_arbo.n2_famille
       N3 Ss Famille: article_arbo.n3_sous_famille
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 21
     col: 11
@@ -1013,36 +951,12 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_grid
-    fields: [ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, ventes_test.marge_brute, ventes_test.qtite, article_arbo.n1_division, ventes_test.marge_brute_n1, ventes_test.qtite_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.qtite}/${ventes_test.qtite_n1}-1"
-      label: Prog QTE
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_qte
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1, ventes_test.qtite_n1]
+    fields: [ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, article_arbo.n1_division]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc]
+    sorts: [ventes_test.ca_ht_periode_n desc]
     limit: 500
     column_limit: 50
     total: true
@@ -1062,51 +976,50 @@
     conditional_formatting_include_totals: true
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
-    column_order: [article_arbo.n1_division, ventes_test.ca_ht, ventes_test.evol_ca_ht_n1,
-      taux_marge, ventes_test.marge_brute, prog_marge,
-      ventes_test.qtite, prog_qte]
+    column_order: [article_arbo.n1_division, ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode,
+      ventes_test.taux_marge_periode_n, ventes_test.marge_periode_n, ventes_test.prog_marge_periode,
+      ventes_test.qtite_periode_n, ventes_test.prog_qtite_periode]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     minimum_column_width: 25
     series_labels:
-      taux_marge: Taux de Marge
+      ventes_test.taux_marge_periode_n: Taux de Marge
       article_arbo.n2_famille: Famille
       ventes_test.cd_magasin: Code BV
       magasins.nom_tbe: Nom
-      ventes_test.evol_ca_ht_n1: Prog CA
-      prog_marge: Prog Marge
-      prog_qte: Prog QTE
-      ventes_test.marge_brute: Marge valeur
-      ventes_test.qtite: Qte
+      ventes_test.prog_ca_ht_periode: Prog CA
+      ventes_test.prog_marge_periode: Prog Marge
+      ventes_test.prog_qtite_periode: Prog QTE
+      ventes_test.marge_periode_n: Marge valeur
     series_column_widths:
-      ventes_test.qtite: 70
-      prog_marge: 60
-      prog_qte: 50
-      ventes_test.evol_ca_ht_n1: 60
-      taux_marge: 60
-      ventes_test.marge_brute: 80
+      ventes_test.qtite_periode_n: 70
+      ventes_test.prog_marge_periode: 60
+      ventes_test.prog_qtite_periode: 50
+      ventes_test.prog_ca_ht_periode: 60
+      ventes_test.taux_marge_periode_n: 60
+      ventes_test.marge_periode_n: 80
       article_arbo.n1_division: 210
-      ventes_test.ca_ht: 105
+      ventes_test.ca_ht_periode_n: 105
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: true
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         align: center
-      ventes_test.evol_ca_ht_n1:
+      ventes_test.prog_ca_ht_periode:
         align: center
-      taux_marge:
+      ventes_test.taux_marge_periode_n:
         align: center
-      prog_marge:
+      ventes_test.prog_marge_periode:
         align: center
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         align: center
-      ventes_test.qtite:
+      ventes_test.qtite_periode_n:
         align: center
-      prog_qte:
+      ventes_test.prog_qtite_periode:
         align: center
       article_arbo.n1_division:
         bold: true
@@ -1121,16 +1034,16 @@
           palette_id: 1e4d66b9-f066-4c33-b0b7-cc10b4810688, options: {constraints: {
               min: {type: minimum}, mid: {type: number, value: 0}, max: {type: maximum}},
             mirror: true, reverse: false, stepped: false}}, bold: false, italic: false,
-        strikethrough: false, fields: [prog_marge, prog_qte,
-          ventes_test.evol_ca_ht_n1]}]
+        strikethrough: false, fields: [ventes_test.prog_marge_periode, ventes_test.prog_qtite_periode,
+          ventes_test.prog_ca_ht_periode]}]
     series_value_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
         label: Euros (0)
         label_prefix: Euros
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
@@ -1161,10 +1074,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -1181,10 +1094,11 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
       N1 Division: article_arbo.n1_division
       N2 Famille: article_arbo.n2_famille
       N3 Ss Famille: article_arbo.n3_sous_famille
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 6
     col: 0
@@ -1258,7 +1172,7 @@
       Type: pdt_vente.typ
       Cd Magasin: pdt_vente.cd_magasin
       Période n: pdt_vente.date_filter
-      Période n-1 (CA Web): pdt_vente.date_filter_1
+      Période n-1: pdt_vente.date_filter_1
     row: 13
     col: 15
     width: 9
@@ -1269,37 +1183,14 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_grid
-    fields: [ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, ventes_test.marge_brute, ventes_test.qtite, article_arbo.n1_division, article_arbo.n2_famille, article_arbo.n3_sous_famille, ventes_test.marge_brute_n1, ventes_test.qtite_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.qtite}/${ventes_test.qtite_n1}-1"
-      label: Prog QTE
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_qte
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1, ventes_test.qtite_n1]
+    fields: [ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, article_arbo.n1_division, article_arbo.n2_famille,
+      article_arbo.n3_sous_famille]
     filters:
       ventes_test.typ_vente: "0"
       article_arbo.n1_division: "-%SERVICES%"
-    sorts: [ventes_test.ca_ht desc]
+    sorts: [ventes_test.ca_ht_periode_n desc]
     limit: 500
     column_limit: 50
     total: true
@@ -1320,54 +1211,53 @@
     conditional_formatting_include_nulls: false
     show_sql_query_menu_options: false
     column_order: [article_arbo.n1_division, article_arbo.n2_famille, article_arbo.n3_sous_famille,
-      ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, taux_marge,
-      ventes_test.marge_brute, prog_marge, ventes_test.qtite,
-      prog_qte]
+      ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode]
     show_totals: true
     show_row_totals: true
     truncate_header: false
     minimum_column_width: 25
     series_labels:
-      taux_marge: Taux de Marge
+      ventes_test.taux_marge_periode_n: Taux de Marge
       article_arbo.n2_famille: Famille
       ventes_test.cd_magasin: Code BV
       magasins.nom_tbe: Nom
-      ventes_test.evol_ca_ht_n1: Prog CA
-      prog_marge: Prog Marge
-      prog_qte: Prog QTE
-      ventes_test.marge_brute: Marge valeur
-      ventes_test.qtite: Qte
+      ventes_test.prog_ca_ht_periode: Prog CA
+      ventes_test.prog_marge_periode: Prog Marge
+      ventes_test.prog_qtite_periode: Prog QTE
+      ventes_test.marge_periode_n: Marge valeur
       article_arbo.n3_sous_famille: SS Famille
     series_column_widths:
-      ventes_test.ca_ht: 110
-      ventes_test.qtite: 55
-      prog_marge: 60
-      prog_qte: 50
-      ventes_test.evol_ca_ht_n1: 55
-      taux_marge: 60
-      ventes_test.marge_brute: 80
+      ventes_test.ca_ht_periode_n: 110
+      ventes_test.qtite_periode_n: 55
+      ventes_test.prog_marge_periode: 60
+      ventes_test.prog_qtite_periode: 50
+      ventes_test.prog_ca_ht_periode: 55
+      ventes_test.taux_marge_periode_n: 60
+      ventes_test.marge_periode_n: 80
       article_arbo.n3_sous_famille: 180
       article_arbo.n1_division: 180
       article_arbo.n2_famille: 180
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: true
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         align: center
-      ventes_test.evol_ca_ht_n1:
+      ventes_test.prog_ca_ht_periode:
         align: center
-      taux_marge:
+      ventes_test.taux_marge_periode_n:
         align: center
-      prog_marge:
+      ventes_test.prog_marge_periode:
         align: center
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         align: center
-      ventes_test.qtite:
+      ventes_test.qtite_periode_n:
         align: center
-      prog_qte:
+      ventes_test.prog_qtite_periode:
         align: center
       article_arbo.n1_division:
         bold: true
@@ -1382,16 +1272,16 @@
           palette_id: 1e4d66b9-f066-4c33-b0b7-cc10b4810688, options: {constraints: {
               min: {type: minimum}, mid: {type: number, value: 0}, max: {type: maximum}},
             mirror: true, reverse: false, stepped: false}}, bold: false, italic: false,
-        strikethrough: false, fields: [prog_marge, prog_qte,
-          ventes_test.evol_ca_ht_n1]}]
+        strikethrough: false, fields: [ventes_test.prog_marge_periode, ventes_test.prog_qtite_periode,
+          ventes_test.prog_ca_ht_periode]}]
     series_value_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
         label: Euros (0)
         label_prefix: Euros
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
@@ -1422,10 +1312,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -1442,10 +1332,11 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
       N1 Division: article_arbo.n1_division
       N2 Famille: article_arbo.n2_famille
       N3 Ss Famille: article_arbo.n3_sous_famille
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 6
     col: 10
@@ -1457,36 +1348,12 @@
     model: bureauvallee_prod
     explore: ventes_test
     type: looker_grid
-    fields: [ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, ventes_test.marge_brute, ventes_test.qtite, magasins.pays, ventes_test.marge_brute_n1, ventes_test.qtite_n1]
-    dynamic_fields:
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.ca_ht}"
-      label: Taux de Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: taux_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.marge_brute}/${ventes_test.marge_brute_n1}-1"
-      label: Prog Marge
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_marge
-      _type_hint: number
-    - category: table_calculation
-      expression: "${ventes_test.qtite}/${ventes_test.qtite_n1}-1"
-      label: Prog QTE
-      value_format:
-      value_format_name: percent_2
-      _kind_hint: measure
-      table_calculation: prog_qte
-      _type_hint: number
-    hidden_fields: [ventes_test.marge_brute_n1, ventes_test.qtite_n1]
+    fields: [ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode, magasins.pays]
     filters:
       ventes_test.typ_vente: "0"
-    sorts: [ventes_test.ca_ht desc]
+    sorts: [ventes_test.ca_ht_periode_n desc]
     limit: 500
     column_limit: 50
     total: true
@@ -1509,50 +1376,49 @@
     pinned_columns:
       "$$$_row_numbers_$$$": left
     column_order: ["$$$_row_numbers_$$$", ventes_test.cd_magasin, magasins.nom_tbe,
-      ventes_test.ca_ht, ventes_test.evol_ca_ht_n1, taux_marge,
-      ventes_test.marge_brute, prog_marge, ventes_test.qtite,
-      prog_qte]
+      ventes_test.ca_ht_periode_n, ventes_test.prog_ca_ht_periode, ventes_test.taux_marge_periode_n,
+      ventes_test.marge_periode_n, ventes_test.prog_marge_periode, ventes_test.qtite_periode_n,
+      ventes_test.prog_qtite_periode]
     show_totals: true
     show_row_totals: false
     truncate_header: false
     minimum_column_width: 25
     series_labels:
-      taux_marge: Taux de Marge
+      ventes_test.taux_marge_periode_n: Taux de Marge
       article_arbo.n2_famille: Famille
       ventes_test.cd_magasin: Code BV
       magasins.nom_tbe: Nom
-      ventes_test.evol_ca_ht_n1: Prog CA
-      prog_marge: Prog Marge
-      prog_qte: Prog QTE
-      ventes_test.marge_brute: Marge valeur
-      ventes_test.qtite: Qte
+      ventes_test.prog_ca_ht_periode: Prog CA
+      ventes_test.prog_marge_periode: Prog Marge
+      ventes_test.prog_qtite_periode: Prog QTE
+      ventes_test.marge_periode_n: Marge valeur
     series_column_widths:
-      ventes_test.ca_ht: 130
-      ventes_test.qtite: 70
-      prog_marge: 60
-      prog_qte: 50
-      ventes_test.evol_ca_ht_n1: 55
-      taux_marge: 60
-      ventes_test.marge_brute: 85
+      ventes_test.ca_ht_periode_n: 130
+      ventes_test.qtite_periode_n: 70
+      ventes_test.prog_marge_periode: 60
+      ventes_test.prog_qtite_periode: 50
+      ventes_test.prog_ca_ht_periode: 55
+      ventes_test.taux_marge_periode_n: 60
+      ventes_test.marge_periode_n: 85
     series_cell_visualizations:
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         is_active: false
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         is_active: true
     series_text_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         align: center
-      ventes_test.evol_ca_ht_n1:
+      ventes_test.prog_ca_ht_periode:
         align: center
-      taux_marge:
+      ventes_test.taux_marge_periode_n:
         align: center
-      prog_marge:
+      ventes_test.prog_marge_periode:
         align: center
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         align: center
-      ventes_test.qtite:
+      ventes_test.qtite_periode_n:
         align: center
-      prog_qte:
+      ventes_test.prog_qtite_periode:
         align: center
     limit_displayed_rows_values:
       show_hide: hide
@@ -1564,16 +1430,16 @@
           palette_id: 1e4d66b9-f066-4c33-b0b7-cc10b4810688, options: {constraints: {
               min: {type: minimum}, mid: {type: number, value: 0}, max: {type: maximum}},
             mirror: true, reverse: false, stepped: false}}, bold: false, italic: false,
-        strikethrough: false, fields: [prog_marge, prog_qte,
-          ventes_test.evol_ca_ht_n1]}]
+        strikethrough: false, fields: [ventes_test.prog_marge_periode, ventes_test.prog_qtite_periode,
+          ventes_test.prog_ca_ht_periode]}]
     series_value_format:
-      ventes_test.ca_ht:
+      ventes_test.ca_ht_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
         label: Euros (0)
         label_prefix: Euros
-      ventes_test.marge_brute:
+      ventes_test.marge_periode_n:
         name: eur_0
         decimals: '0'
         format_string: '"€"#,##0'
@@ -1604,10 +1470,10 @@
     show_totals_labels: false
     show_silhouette: false
     totals_color: "#808080"
-    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht,
-            id: ventes_test.ca_ht, name: CA HT}, {axisId: ventes_test.marge_brute,
-            id: ventes_test.marge_brute, name: Marge}, {axisId: ventes_test.qtite,
-            id: ventes_test.qtite, name: Qte}], showLabels: false, showValues: false,
+    y_axes: [{label: '', orientation: bottom, series: [{axisId: ventes_test.ca_ht_periode_n,
+            id: ventes_test.ca_ht_periode_n, name: CA HT}, {axisId: ventes_test.marge_periode_n,
+            id: ventes_test.marge_periode_n, name: Marge}, {axisId: ventes_test.qtite_periode_n,
+            id: ventes_test.qtite_periode_n, name: Qte}], showLabels: false, showValues: false,
         unpinAxis: false, tickDensity: default, tickDensityCustom: 5, type: linear}]
     x_axis_label: Divison
     hide_legend: true
@@ -1624,10 +1490,11 @@
       Type de vente: ventes_test.typ_vente
       Type: magasins.type_tbe
       Cd Magasin: ventes_test.cd_magasin
-      Période n: ventes_test.vente_date
+      Période n: ventes_test.periode_n
       N1 Division: article_arbo.n1_division
       N2 Famille: article_arbo.n2_famille
       N3 Ss Famille: article_arbo.n3_sous_famille
+      Période n-1: ventes_test.periode_n1
       Code Article: ventes_test.cd_article
     row: 25
     col: 0
@@ -1687,9 +1554,9 @@
     model: bureauvallee_prod
     explore: ventes_test
     listens_to_filters: []
-    field: ventes_test.vente_date
-  - name: Période n-1 (CA Web)
-    title: Période n-1 (CA Web)
+    field: ventes_test.periode_n
+  - name: Période n-1
+    title: Période n-1
     type: field_filter
     default_value: 365 day ago for 1 day
     allow_multiple_values: true
@@ -1699,9 +1566,9 @@
       display: popover
       options: []
     model: bureauvallee_prod
-    explore: pdt_vente
+    explore: ventes_test
     listens_to_filters: []
-    field: pdt_vente.date_filter_1
+    field: ventes_test.periode_n1
   - name: Region
     title: Region
     type: field_filter
